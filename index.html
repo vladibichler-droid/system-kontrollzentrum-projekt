@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>System-Kontrollzentrum Projekt</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <header class="main-header">
+      <div>
+        <p class="eyebrow">Kontrollzentrum · Abschlussversion</p>
+        <h1>System-Kontrollzentrum</h1>
+        <p class="subtitle">
+          Eine kleine Dashboard-Webseite mit Statuskarten, Simulation, Warnmeldungen,
+          Statistikbereich und Projektabschluss.
+        </p>
+      </div>
+
+      <div class="time-card">
+        <span class="time-label">Aktuelle Zeit</span>
+        <strong id="currentTime">--:--:--</strong>
+        <small>Live-Anzeige aktiv</small>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="summary-section">
+        <div class="summary-card">
+          <span class="summary-label">Gesamtstatus</span>
+          <strong id="overallStatus">Stabil</strong>
+          <p id="overallStatusText">Alle wichtigen Systeme sind erreichbar.</p>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">Aktive Module</span>
+          <strong>10</strong>
+          <p>Server, Netzwerk, CPU, RAM, Speicher, Sicherheit, Meldungen, Simulation, Statistik und Abschluss.</p>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">Letzte Prüfung</span>
+          <strong id="lastCheck">--:--:--</strong>
+          <p>Automatisch oder per Button aktualisiert.</p>
+        </div>
+
+        <div class="summary-card alert-summary">
+          <span class="summary-label">Offene Meldungen</span>
+          <strong id="openAlerts">2</strong>
+          <p>Aktuelle Hinweise im Meldungsbereich.</p>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="section-title-row">
+          <div>
+            <h2>Simulationssteuerung</h2>
+            <p>
+              Hier kannst du das Kontrollzentrum testen. Die Buttons verändern Statuswerte,
+              Meldungen, Statistikdaten und das Ereignisprotokoll.
+            </p>
+          </div>
+
+          <span class="simulation-badge" id="simulationStatus">
+            Simulation bereit
+          </span>
+        </div>
+
+        <div class="control-grid">
+          <button class="control-button primary-button" id="checkSystemButton">
+            <span>🔍</span>
+            System prüfen
+          </button>
+
+          <button class="control-button blue-button" id="testNetworkButton">
+            <span>🌐</span>
+            Netzwerk testen
+          </button>
+
+          <button class="control-button warning-button" id="triggerWarningButton">
+            <span>⚠️</span>
+            Warnung auslösen
+          </button>
+
+          <button class="control-button reset-button" id="resetSystemButton">
+            <span>↩️</span>
+            Zurücksetzen
+          </button>
+        </div>
+      </section>
+
+      <section class="overview-section">
+        <h2>Systemübersicht</h2>
+
+        <div class="status-grid">
+
+          <article class="status-card">
+            <div class="status-top">
+              <span class="status-icon">🖥️</span>
+              <span class="status-badge online" id="serverBadge">Online</span>
+            </div>
+            <h3>Server</h3>
+            <p id="serverText">Hauptserver ist erreichbar und arbeitet normal.</p>
+            <div class="mini-info">
+              <span>Antwortzeit</span>
+              <strong id="serverResponse">24 ms</strong>
+            </div>
+          </article>
+
+          <article class="status-card">
+            <div class="status-top">
+              <span class="status-icon">🌐</span>
+              <span class="status-badge stable" id="networkBadge">Stabil</span>
+            </div>
+            <h3>Netzwerk</h3>
+            <p id="networkText">Die Netzwerkverbindung ist aktiv und stabil.</p>
+            <div class="mini-info">
+              <span>Signal</span>
+              <strong id="networkSignal">98%</strong>
+            </div>
+          </article>
+
+          <article class="status-card">
+            <div class="status-top">
+              <span class="status-icon">⚙️</span>
+              <span class="status-badge online" id="cpuBadge">Normal</span>
+            </div>
+            <h3>CPU</h3>
+            <p>Die Prozessor-Auslastung wird überwacht.</p>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Auslastung</span>
+                <strong id="cpuValue">32%</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill cpu-fill" id="cpuBar"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="status-card">
+            <div class="status-top">
+              <span class="status-icon">🧠</span>
+              <span class="status-badge stable" id="ramBadge">Stabil</span>
+            </div>
+            <h3>Arbeitsspeicher</h3>
+            <p>Der Arbeitsspeicher wird überwacht.</p>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Belegung</span>
+                <strong id="ramValue">46%</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill ram-fill" id="ramBar"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="status-card">
+            <div class="status-top">
+              <span class="status-icon">💾</span>
+              <span class="status-badge warning" id="storageBadge">Beobachten</span>
+            </div>
+            <h3>Speicherplatz</h3>
+            <p id="storageText">Speicherstatus wird überwacht. Noch keine kritische Meldung.</p>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Belegt</span>
+                <strong id="storageValue">61%</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill storage-fill" id="storageBar"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="status-card">
+            <div class="status-top">
+              <span class="status-icon">🛡️</span>
+              <span class="status-badge online" id="securityBadge">Geschützt</span>
+            </div>
+            <h3>Sicherheit</h3>
+            <p id="securityText">Firewall und Grundschutz sind aktiv.</p>
+            <div class="mini-info">
+              <span>Bedrohungen</span>
+              <strong id="threatCount">0</strong>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-title-row">
+          <div>
+            <h2>Systemstatistik</h2>
+            <p>
+              Dieser Bereich zeigt zusammengefasste Werte. Dadurch wirkt das Projekt wie ein echtes Dashboard.
+            </p>
+          </div>
+
+          <span class="stats-badge">
+            Version 6 final
+          </span>
+        </div>
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <span class="stat-label">Systemstabilität</span>
+            <strong id="stabilityValue">96%</strong>
+            <p>Bewertung aus Statuswerten und offenen Meldungen.</p>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Betriebszeit</span>
+            <strong id="uptimeValue">12 h 24 min</strong>
+            <p>Simulierter Zeitraum seit Systemstart.</p>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Durchschnittliche Antwortzeit</span>
+            <strong id="averageResponseValue">24 ms</strong>
+            <p>Gemessene Reaktionszeit des Servers.</p>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Prüfungen heute</span>
+            <strong id="checksTodayValue">1</strong>
+            <p>Anzahl der ausgeführten Systemprüfungen.</p>
+          </article>
+
+        </div>
+
+        <div class="details-grid">
+
+          <div class="panel">
+            <h2>Auslastung im Überblick</h2>
+
+            <div class="large-progress-row">
+              <div class="progress-label">
+                <span>CPU</span>
+                <strong id="cpuStatValue">32%</strong>
+              </div>
+              <div class="progress-bar large-progress-bar">
+                <div class="progress-fill cpu-fill" id="cpuStatBar"></div>
+              </div>
+            </div>
+
+            <div class="large-progress-row">
+              <div class="progress-label">
+                <span>RAM</span>
+                <strong id="ramStatValue">46%</strong>
+              </div>
+              <div class="progress-bar large-progress-bar">
+                <div class="progress-fill ram-fill" id="ramStatBar"></div>
+              </div>
+            </div>
+
+            <div class="large-progress-row">
+              <div class="progress-label">
+                <span>Speicher</span>
+                <strong id="storageStatValue">61%</strong>
+              </div>
+              <div class="progress-bar large-progress-bar">
+                <div class="progress-fill storage-fill" id="storageStatBar"></div>
+              </div>
+            </div>
+
+            <div class="large-progress-row">
+              <div class="progress-label">
+                <span>Netzwerkqualität</span>
+                <strong id="networkStatValue">98%</strong>
+              </div>
+              <div class="progress-bar large-progress-bar">
+                <div class="progress-fill network-fill" id="networkStatBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Ereignisprotokoll</h2>
+            <ul class="event-log" id="eventLog">
+              <li>
+                <span>Start</span>
+                Kontrollzentrum wurde geladen.
+              </li>
+              <li>
+                <span>Status</span>
+                Grundwerte wurden gesetzt.
+              </li>
+              <li>
+                <span>Final</span>
+                Abschlussversion ist aktiv.
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="alerts-section">
+        <div class="section-title-row">
+          <div>
+            <h2>Systemmeldungen</h2>
+            <p>Hier werden wichtige Hinweise, Warnungen und Fehler angezeigt.</p>
+          </div>
+
+          <span class="alert-counter">
+            <strong id="alertCounter">4</strong>
+            Meldungen
+          </span>
+        </div>
+
+        <div class="alerts-list" id="alertsList"></div>
+      </section>
+
+      <section class="final-section">
+        <div class="final-card">
+          <p class="eyebrow">Projektabschluss</p>
+          <h2>System-Kontrollzentrum Projekt fertiggestellt</h2>
+          <p>
+            Dieses Projekt wurde in 6 Versionen aufgebaut. Es enthält eine vollständige
+            kleine Dashboard-Webseite mit HTML, CSS und JavaScript.
+          </p>
+
+          <div class="final-grid">
+            <div>
+              <strong>6</strong>
+              <span>Versionen</span>
+            </div>
+
+            <div>
+              <strong>3</strong>
+              <span>Hauptdateien</span>
+            </div>
+
+            <div>
+              <strong>4</strong>
+              <span>Simulationsbuttons</span>
+            </div>
+
+            <div>
+              <strong>Fertig</strong>
+              <span>Projektstatus</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Abschlusscheck</h2>
+          <ul class="check-list">
+            <li>Webseite startet über index.html</li>
+            <li>Uhr läuft automatisch</li>
+            <li>Statuskarten werden angezeigt</li>
+            <li>Buttons lösen Simulationen aus</li>
+            <li>Meldungen und Statistik reagieren</li>
+            <li>Projekt ist abgeschlossen</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="info-section">
+        <div class="panel">
+          <h2>Was du gebaut hast</h2>
+          <p>
+            Du hast ein komplettes kleines Webprojekt gebaut. Es nutzt HTML für den Aufbau,
+            CSS für das Design und JavaScript für die Bedienung und Simulation.
+          </p>
+
+          <div class="version-box">
+            <span>Aktuelle Version</span>
+            <strong>Version 6 · Abschluss</strong>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Projektstatus</h2>
+          <ul class="check-list">
+            <li>Grundlayout erstellt</li>
+            <li>Statuskarten erweitert</li>
+            <li>Systemmeldungen eingebaut</li>
+            <li>Simulationsbuttons ergänzt</li>
+            <li>Statistikbereich eingebaut</li>
+            <li>Abschlussbereich und Dokumentation ergänzt</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="main-footer">
+      <p>System-Kontrollzentrum Projekt · Version 6 · Abschlussversion</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
